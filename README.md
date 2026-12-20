@@ -31,7 +31,14 @@ scripts/
 ## Setup
 
 ```bash
-pip install websockets      # or drive CDP from Node's built-in WebSocket
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+playwright install chromium          # or attach to a Chrome you already run
+
+# Slides are laid out as HTML and screenshotted in Chromium, so the renderer
+# needs a browser on a debug port:
+#   CDP_HTTP=http://127.0.0.1:9222     (default)
+# Start one with:  chrome --remote-debugging-port=9222
 ```
 
 Point the scripts at a Chrome started with `--remote-debugging-port=9222`, signed into LinkedIn:
