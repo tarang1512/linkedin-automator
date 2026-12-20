@@ -16,6 +16,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import sys
 import urllib.parse
 import urllib.request
@@ -28,7 +29,7 @@ except Exception as exc:
     sys.stderr.write(f"playwright not installed: {exc}\n")
     raise SystemExit(1)
 
-CDP_HTTP = "http://127.0.0.1:9222"
+CDP_HTTP = os.environ.get("CDP_HTTP", "http://127.0.0.1:9222")
 W, H = 1080, 1350
 HISTORY = Path(__file__).with_name(".style-history.json")
 
